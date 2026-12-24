@@ -28,10 +28,11 @@ button{font:18px Spectral,Georgia,serif;color:var(--ink);background:none;border:
 form{text-align:left;display:grid;gap:8px;background:var(--deep);padding:22px 18px;border-radius:4px}
 form label,legend{color:var(--soft);font-size:18px;padding:0}
 form input:not([type=radio]),textarea{font:18px/1.4 Spectral,Georgia,serif;width:100%;color:#16291f;background:var(--ink);border:0;border-radius:4px;padding:12px;margin-bottom:10px}
-fieldset{border:0;margin:0 0 10px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+fieldset{border:0;margin:0 0 10px;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
 legend{margin-bottom:8px}
 fieldset input{position:absolute;opacity:0}
 fieldset span{display:grid;place-items:center;min-height:48px;border:1px solid var(--line);border-radius:4px;color:var(--ink)}
+fieldset input:disabled+span{opacity:.38;text-decoration:line-through;cursor:not-allowed}
 fieldset input:checked+span{background:var(--berry);color:#1b0504;border-color:var(--berry)}
 fieldset input:focus-visible+span{outline:2px solid var(--ink);outline-offset:3px}
 form button{justify-self:center;margin-top:6px}form button:disabled{opacity:.55}
@@ -128,15 +129,17 @@ footer p{max-width:440px;margin:0 auto;color:var(--soft)}
   </section>
   <section id="recensioni">
     <h2>Recensioni</h2>
-    <p class="regola">Si accettano da cinque stelle in su. Le altre si discutono direttamente con la chef.</p>
+    <p class="regola">Si accettano solo da cinque stelle. Le altre si discutono direttamente con la chef.</p>
     <form id="modulo">
       <label for="nome">Il vostro nome</label>
       <input id="nome" maxlength="30" required autocomplete="off">
       <fieldset>
         <legend>Il voto</legend>
-        <label><input type="radio" name="voto" value="5" checked><span>5 stelle</span></label>
-        <label><input type="radio" name="voto" value="6"><span>6 stelle</span></label>
-        <label><input type="radio" name="voto" value="7"><span>7 stelle</span></label>
+        <label><input type="radio" name="voto" value="1" aria-label="1 stella" disabled><span>1 ★</span></label>
+        <label><input type="radio" name="voto" value="2" aria-label="2 stelle" disabled><span>2 ★</span></label>
+        <label><input type="radio" name="voto" value="3" aria-label="3 stelle" disabled><span>3 ★</span></label>
+        <label><input type="radio" name="voto" value="4" aria-label="4 stelle" disabled><span>4 ★</span></label>
+        <label><input type="radio" name="voto" value="5" aria-label="5 stelle" checked><span>5 ★</span></label>
       </fieldset>
       <label for="testo">La recensione</label>
       <textarea id="testo" maxlength="400" rows="4" required></textarea>
@@ -195,7 +198,7 @@ footer p{max-width:440px;margin:0 auto;color:var(--soft)}
   const $ = id => document.getElementById(id), viste = new Map();
   const mostra = (id, r) => {
     if (!r || typeof r.t !== 'string' || typeof r.n !== 'string' || !r.t.trim()) return;
-    viste.set(id, { n: r.n.slice(0, 30), t: r.t.slice(0, 400), s: Math.min(7, Math.max(5, r.s | 0)), d: +r.d || 0 });
+    viste.set(id, { n: r.n.slice(0, 30), t: r.t.slice(0, 400), s: 5, d: +r.d || 0 });
     $('elenco').replaceChildren(...[...viste.values()].sort((a, b) => b.d - a.d).slice(0, 80).map(v => {
       const q = document.createElement('blockquote'), b = document.createElement('b'), p = document.createElement('p'), c = document.createElement('cite');
       b.textContent = '★'.repeat(v.s); b.setAttribute('aria-label', v.s + ' stelle'); p.textContent = v.t; c.textContent = v.n;
@@ -204,6 +207,7 @@ footer p{max-width:440px;margin:0 auto;color:var(--soft)}
   };
   fetch('recensioni.json').then(r => r.json()).then(o => Object.entries(o).forEach(([id, r]) => mostra(id, r))).catch(() => {});
   const b = bacheca('vigilia2026-a4f28d72d6feabe772', mostra);
+  document.querySelectorAll('fieldset label').forEach(l => l.addEventListener('click', () => { if (l.firstChild.disabled) $('esito').textContent = 'Voto esaurito. Sono rimaste solo le cinque stelle.'; }));
   $('modulo').addEventListener('submit', async e => {
     e.preventDefault();
     const r = { n: $('nome').value.trim(), s: +new FormData(e.target).get('voto') || +document.querySelector('[name=voto]:checked').value, t: $('testo').value.trim(), d: Date.now() };
