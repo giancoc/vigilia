@@ -24,6 +24,22 @@ figcaption{font-style:italic;color:var(--soft);margin-top:12px}
 .casa{font-size:21px;margin:0 0 22px;text-wrap:balance}
 .intro{font-style:italic;margin:0 0 28px}
 button{font:18px Spectral,Georgia,serif;color:var(--ink);background:none;border:1px solid var(--soft);border-radius:99px;min-height:50px;padding:8px 26px;cursor:pointer}
+#recensioni .regola{margin:0 0 26px}
+form{text-align:left;display:grid;gap:8px;background:var(--deep);padding:22px 18px;border-radius:4px}
+form label,legend{color:var(--soft);font-size:18px;padding:0}
+form input:not([type=radio]),textarea{font:18px/1.4 Spectral,Georgia,serif;width:100%;color:#16291f;background:var(--ink);border:0;border-radius:4px;padding:12px;margin-bottom:10px}
+fieldset{border:0;margin:0 0 10px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+legend{margin-bottom:8px}
+fieldset input{position:absolute;opacity:0}
+fieldset span{display:grid;place-items:center;min-height:48px;border:1px solid var(--line);border-radius:4px;color:var(--ink)}
+fieldset input:checked+span{background:var(--berry);color:#1b0504;border-color:var(--berry)}
+fieldset input:focus-visible+span{outline:2px solid var(--ink);outline-offset:3px}
+form button{justify-self:center;margin-top:6px}form button:disabled{opacity:.55}
+#esito{margin:4px 0 0;text-align:center;font-size:17px;color:var(--soft)}
+blockquote{margin:0;padding:26px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+blockquote b{display:block;font-weight:400;color:var(--berry);font-size:22px;letter-spacing:3px}
+blockquote p{margin:8px 0;white-space:pre-line}blockquote cite{color:var(--soft)}
+.scelte a{color:var(--ink);text-decoration:none;font-size:18px;border:1px solid var(--soft);border-radius:99px;min-height:50px;padding:8px 26px;display:grid;place-items:center}
 .scelte{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 button[aria-pressed=true]{background:var(--ink);color:var(--deep)}
 section{padding-top:60px}
@@ -55,6 +71,7 @@ footer p{max-width:440px;margin:0 auto;color:var(--soft)}
   <p class="intro">Toccate un piatto per sapere che cosa state per mangiare davvero.</p>
   <div class="scelte">
     <button id="nadia" type="button" aria-pressed="false">Menù di Nadia</button>
+    <a href="#recensioni">Lascia una recensione</a>
   </div>
 
   <section>
@@ -108,13 +125,32 @@ footer p{max-width:440px;margin:0 auto;color:var(--soft)}
     <details><summary>La brigata di cucina<span>formazione classica, temperamento deciso</span></summary><p>Una chef e diversi assaggiatori che passano di lì per caso.</p></details>
     <details><summary>Guardaroba custodito<span>servizio riservato agli ospiti</span></summary><p>I cappotti vanno sul letto.</p></details>
     <details><summary>Dress code, elegante con riserva<span>la direzione si affida al vostro gusto</span></summary><p>Le pantofole sono ammesse. Dopo il pandoro, anche il bottone slacciato.</p></details>
-    <details><summary>Recensioni<span>la direzione tiene molto al vostro parere</span></summary><p>Si accettano da cinque stelle in su. Le altre si discutono direttamente con la chef.</p></details>
+  </section>
+  <section id="recensioni">
+    <h2>Recensioni</h2>
+    <p class="regola">Si accettano da cinque stelle in su. Le altre si discutono direttamente con la chef.</p>
+    <form id="modulo">
+      <label for="nome">Il vostro nome</label>
+      <input id="nome" maxlength="30" required autocomplete="off">
+      <fieldset>
+        <legend>Il voto</legend>
+        <label><input type="radio" name="voto" value="5" checked><span>5 stelle</span></label>
+        <label><input type="radio" name="voto" value="6"><span>6 stelle</span></label>
+        <label><input type="radio" name="voto" value="7"><span>7 stelle</span></label>
+      </fieldset>
+      <label for="testo">La recensione</label>
+      <textarea id="testo" maxlength="400" rows="4" required></textarea>
+      <button id="invia" type="submit">Pubblica la recensione</button>
+      <p id="esito" role="status">La leggerà chiunque apra il menù, chef compresa.</p>
+    </form>
+    <div id="elenco"></div>
   </section>
 </main>
 <footer>
   <h2>Buon Natale</h2>
   <p>Il servizio è incluso. Ad aiutare a sparecchiare, invece, siete invitati tutti (senza accatastare).</p>
 </footer>
+<script src="bacheca.js"></script>
 <script>
 {
   const piatti = [...document.querySelectorAll('details')];
@@ -152,6 +188,31 @@ footer p{max-width:440px;margin:0 auto;color:var(--soft)}
     [[-60, -20, 60, 120, 40, 250], [460, -30, 340, 130, 372, 290], [150, -60, 190, 60, 160, 210], [300, -60, 260, 60, 290, 190]].map(b => branch(b, 40, far, 2.2)).join('') +
     [[200, -50, 120, 60, 70, 190], [210, -50, 300, 50, 335, 165], [200, -60, 215, 130, 205, 325]].map(b => branch(b, 42, near, 2.4)).join('') +
     [[186, 62, 13], [214, 76, 15], [192, 96, 12]].map(b => berry(...b)).join('') + `</g>`;
+}
+</script>
+<script>
+{
+  const $ = id => document.getElementById(id), viste = new Map();
+  const mostra = (id, r) => {
+    if (!r || typeof r.t !== 'string' || typeof r.n !== 'string' || !r.t.trim()) return;
+    viste.set(id, { n: r.n.slice(0, 30), t: r.t.slice(0, 400), s: Math.min(7, Math.max(5, r.s | 0)), d: +r.d || 0 });
+    $('elenco').replaceChildren(...[...viste.values()].sort((a, b) => b.d - a.d).slice(0, 80).map(v => {
+      const q = document.createElement('blockquote'), b = document.createElement('b'), p = document.createElement('p'), c = document.createElement('cite');
+      b.textContent = '★'.repeat(v.s); b.setAttribute('aria-label', v.s + ' stelle'); p.textContent = v.t; c.textContent = v.n;
+      q.append(b, p, c); return q;
+    }));
+  };
+  fetch('recensioni.json').then(r => r.json()).then(o => Object.entries(o).forEach(([id, r]) => mostra(id, r))).catch(() => {});
+  const b = bacheca('vigilia2026-a4f28d72d6feabe772', mostra);
+  $('modulo').addEventListener('submit', async e => {
+    e.preventDefault();
+    const r = { n: $('nome').value.trim(), s: +new FormData(e.target).get('voto') || +document.querySelector('[name=voto]:checked').value, t: $('testo').value.trim(), d: Date.now() };
+    if (!r.n || !r.t) return void ($('esito').textContent = 'Servono il nome e due parole.');
+    $('invia').disabled = true; $('esito').textContent = 'Consegna in cucina…';
+    try { await b.invia(r); $('testo').value = ''; $('esito').textContent = 'Pubblicata! La chef ringrazia.'; }
+    catch { $('esito').textContent = 'Non è partita. Il testo è ancora qui: riprovate tra qualche secondo.'; }
+    $('invia').disabled = false;
+  });
 }
 </script>
 </body>
