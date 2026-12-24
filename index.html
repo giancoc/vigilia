@@ -12,7 +12,7 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.5 Spectral,Georgia,serif;overflow-x:clip;text-align:center}
 h1,h2,h3,summary{font-family:"Bodoni Moda",Didot,"Bodoni MT",Georgia,serif;font-weight:400;text-wrap:balance}
-header{min-height:92svh;display:flex;flex-direction:column;background:linear-gradient(var(--deep),var(--bg))}
+header{min-height:100svh;display:flex;flex-direction:column;background:linear-gradient(var(--deep),var(--bg))}
 header svg{display:block;width:100%;height:50svh;flex:none}
 .title{flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 24px 32px}
 h1{font-size:clamp(46px,13vw,76px);line-height:1.02;margin:0 0 18px}
@@ -30,7 +30,6 @@ summary::-webkit-details-marker{display:none}
 summary span{display:block;font:italic 19px/1.45 Spectral,Georgia,serif;color:var(--soft);margin-top:10px}
 details p{margin:18px auto 0;padding:14px 18px;background:var(--ink);color:#16291f;border-radius:4px;max-width:420px}
 :focus-visible{outline:2px solid var(--berry);outline-offset:5px}
-.draft{background:var(--berry);color:#1b0504;margin:0;padding:10px 20px;font-size:17px}
 footer{background:var(--deep);padding:52px 24px 64px}
 footer h2{font-size:34px;color:var(--ink);font-style:normal;margin-bottom:10px}
 footer p{max-width:440px;margin:0 auto;color:var(--soft)}
@@ -38,7 +37,6 @@ footer p{max-width:440px;margin:0 auto;color:var(--soft)}
 </style>
 </head>
 <body>
-<p class="draft">Bozza: piatti di prova, in attesa del menù vero</p>
 <header>
   <svg id="ramo" viewBox="0 0 400 400" preserveAspectRatio="xMidYMin slice" role="img" aria-label="Ramo di abete con bacche rosse"></svg>
   <div class="title">
@@ -51,16 +49,29 @@ footer p{max-width:440px;margin:0 auto;color:var(--soft)}
   <button id="tutti" type="button" aria-pressed="false">Spiegatemelo semplice</button>
 
   <section>
-    <h2>Per cominciare</h2>
-    <details><summary>Salmone affumicato, burro montato, pane tiepido<span>agrumi, aneto</span></summary><p>I crostini col salmone.</p></details>
-  </section>
-  <section>
     <h2>Il primo</h2>
-    <details><summary>Spaghetto, vongola verace, il suo mare<span>prezzemolo, aglio dolce</span></summary><p>Spaghetti alle vongole. Il bis è previsto.</p></details>
+    <details><summary>Raviolo all’astice, velluto rosa di pomodoro e panna<span>uova di galline allevate a terra</span></summary><p>Ravioli all’astice in salsa rosa, cioè sugo e panna. Delle galline garantisce la scatola.</p></details>
   </section>
   <section>
-    <h2>Il finale</h2>
-    <details><summary>Pandoro in tre consistenze<span>mascarpone, neve di zucchero</span></summary><p>Pandoro con la crema. La neve è lo zucchero a velo.</p></details>
+    <h2>I secondi</h2>
+    <details><summary>Orata al cartoccio, il suo orto d’inverno<span>carota, broccolo, patata</span></summary><p>Orata al cartoccio con le verdure. Il cartoccio non si mangia.</p></details>
+    <details><summary>Mozzarella di bufala, in purezza<span>lo chef ha scelto di non intervenire</span></summary><p>Mozzarella di bufala. Così com’è, che è già perfetta.</p></details>
+  </section>
+  <section>
+    <h2>Il contorno</h2>
+    <details><summary>Zucca, lenta carezza del forno<span>la zucca, il fuoco, l’attesa</span></summary><p>Zucca al forno.</p></details>
+  </section>
+  <section>
+    <h2>I dolci</h2>
+    <details><summary>Panettone artigianale, pioggia di cioccolato<span>lievitazione paziente</span></summary><p>Panettone con le gocce di cioccolato.</p></details>
+    <details><summary>Pandoro in abito bianco<span>neve di zucchero a velo</span></summary><p>Pandoro. Il sacchetto va chiuso prima di scuoterlo.</p></details>
+    <details><summary>Visciola, forse<span>selezione della mamma, svelata al suo arrivo</span></summary><p>Crostata di visciole oppure pastarelle: dipende da cosa porta mamma.</p></details>
+    <details><summary>Creazione segreta di Riccardo<span>ingredienti riservati, anche allo chef</span></summary><p>Una torta. Quale, lo sa solo Riccardo.</p></details>
+  </section>
+  <section>
+    <h2>Per restare a tavola</h2>
+    <details><summary>Torrone, spezzato al momento<span>mandibole in accompagnamento</span></summary><p>Torrone. Procedere con prudenza.</p></details>
+    <details><summary>Noci, gesto antico<span>da condividere, senza fretta</span></summary><p>Noci. Chi ha lo schiaccianoci comanda.</p></details>
   </section>
 </main>
 <footer>
