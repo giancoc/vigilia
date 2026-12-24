@@ -53,7 +53,6 @@ footer p{max-width:440px;margin:0 auto;color:var(--soft)}
   <p class="casa">Un solo tavolo, otto coperti, lista d’attesa di un anno. Nessuna stella, a parte quelle di Natale.</p>
   <p class="intro">Toccate un piatto per sapere che cosa state per mangiare davvero.</p>
   <div class="scelte">
-    <button id="tutti" type="button" aria-pressed="false">Spiegatemelo semplice</button>
     <button id="nadia" type="button" aria-pressed="false">Menù di Nadia</button>
   </div>
 
@@ -117,14 +116,7 @@ footer p{max-width:440px;margin:0 auto;color:var(--soft)}
 </footer>
 <script>
 {
-  const btn = document.getElementById('tutti'), piatti = [...document.querySelectorAll('details')];
-  const sync = () => {
-    const all = piatti.every(d => d.hidden || d.open);
-    btn.setAttribute('aria-pressed', all);
-    btn.textContent = all ? 'Torniamo eleganti' : 'Spiegatemelo semplice';
-  };
-  btn.addEventListener('click', () => { const o = !piatti.every(d => d.hidden || d.open); piatti.forEach(d => d.open = o); sync(); });
-  piatti.forEach(d => d.addEventListener('toggle', sync));
+  const piatti = [...document.querySelectorAll('details')];
 
   // Menù di Nadia: scambia solo i piatti che cambiano
   const nad = document.getElementById('nadia');
@@ -133,7 +125,6 @@ footer p{max-width:440px;margin:0 auto;color:var(--soft)}
     nad.setAttribute('aria-pressed', on);
     nad.textContent = on ? 'Torna al menù di tutti' : 'Menù di Nadia';
     piatti.forEach(d => { if (d.dataset.per) d.hidden = (d.dataset.per === 'nadia') !== on; });
-    sync();
   });
 
   // Ramo di abete: aghi lungo curve quadratiche, dal piano lontano al vicino
