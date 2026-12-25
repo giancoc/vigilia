@@ -32,7 +32,9 @@ fieldset{border:0;margin:0 0 10px;padding:0;display:grid;grid-template-columns:r
 legend{margin-bottom:8px}
 fieldset input{position:absolute;opacity:0}
 fieldset span{display:grid;place-items:center;min-height:48px;border:1px solid var(--line);border-radius:4px;color:var(--ink)}
-fieldset input:disabled+span{opacity:.38;text-decoration:line-through;cursor:not-allowed}
+fieldset span{cursor:pointer}
+#consiglio{grid-column:1/-1;position:relative;margin:4px 0 0;padding:12px 16px;background:var(--ink);color:#16291f;border-radius:4px;text-align:center}
+#consiglio::before{content:"";position:absolute;top:-7px;left:var(--x);width:14px;height:14px;background:var(--ink);transform:translateX(-50%) rotate(45deg)}
 fieldset input:checked+span{background:var(--berry);color:#1b0504;border-color:var(--berry)}
 fieldset input:focus-visible+span{outline:2px solid var(--ink);outline-offset:3px}
 form button{justify-self:center;margin-top:6px}form button:disabled{opacity:.55}
@@ -106,7 +108,7 @@ footer p{max-width:440px;margin:0 auto;color:var(--soft)}
   <section>
     <h2>Da bere</h2>
     <details><summary>Acqua, annata corrente<span>limpida, inodore, ancora di grande equilibrio</span></summary><p>Acqua. Dopo ieri sera, caldamente consigliata.</p></details>
-    <details><summary>Vino, secondo atto<span>selezione di Chiara, sommelier di famiglia</span></summary><p>Il vino avanzato da ieri. Doveva respirare: ha respirato tutta la notte.</p></details>
+    <details><summary>Vino, da ammirare in bottiglia<span>selezione di Chiara, sommelier di famiglia, momentaneamente fuori servizio</span></summary><p>Il vino c’è, ma Chiara è ancora sotto antibiotici e non può bere. Senza sommelier non si stappa: è rimasto chiuso ieri e resta chiuso anche oggi. L’unico abbinamento consigliato dalla casa è con lo yogurt.</p></details>
     <details><summary>Leffe Bruin, scura d’abbazia belga<span>malto tostato, caramello, una punta di amaro, 6,5% vol</span></summary><p>La stessa di ieri, quella voluta da Stefano. È d’abbazia, quindi oggi vale come messa di Natale. Il parroco potrebbe non essere d’accordo.</p></details>
   </section>
   <section>
@@ -141,11 +143,12 @@ footer p{max-width:440px;margin:0 auto;color:var(--soft)}
       <input id="nome" maxlength="30" required autocomplete="off">
       <fieldset>
         <legend>Il voto</legend>
-        <label><input type="radio" name="voto" value="1" aria-label="1 stella" disabled><span>1 ★</span></label>
-        <label><input type="radio" name="voto" value="2" aria-label="2 stelle" disabled><span>2 ★</span></label>
-        <label><input type="radio" name="voto" value="3" aria-label="3 stelle" disabled><span>3 ★</span></label>
-        <label><input type="radio" name="voto" value="4" aria-label="4 stelle" disabled><span>4 ★</span></label>
+        <label><input type="radio" name="voto" value="1" aria-label="1 stella"><span>1 ★</span></label>
+        <label><input type="radio" name="voto" value="2" aria-label="2 stelle"><span>2 ★</span></label>
+        <label><input type="radio" name="voto" value="3" aria-label="3 stelle"><span>3 ★</span></label>
+        <label><input type="radio" name="voto" value="4" aria-label="4 stelle"><span>4 ★</span></label>
         <label><input type="radio" name="voto" value="5" aria-label="5 stelle" checked><span>5 ★</span></label>
+        <p id="consiglio" role="status" hidden></p>
       </fieldset>
       <label for="testo">La recensione</label>
       <textarea id="testo" maxlength="400" rows="4" required></textarea>
@@ -217,7 +220,18 @@ footer p{max-width:440px;margin:0 auto;color:var(--soft)}
   };
   fetch('recensioni.json').then(r => r.json()).then(o => Object.entries(o).forEach(([id, r]) => mostra(id, r))).catch(() => {});
   const b = bacheca('natale2026-a8238a84233f629d6e', mostra);
-  document.querySelectorAll('fieldset label').forEach(l => l.addEventListener('click', () => { if (l.firstChild.disabled) $('esito').textContent = 'Voto esaurito già da ieri. Restano solo le cinque stelle.'; }));
+  // Le stelle da 1 a 4 si toccano, ma rispondono con una battuta: il voto resta 5
+  const consigli = {
+    1: 'Una stella? Ma siete impazziti? La chef è a pochi metri e ha i coltelli. Qui si rischia la vita.',
+    2: 'Due stelle? Ricordatevi chi decide le porzioni del bis.',
+    3: 'Tre stelle vanno bene per la guida Michelin. Qui siamo un po’ più esigenti.',
+    4: 'Quattro! Ci siete quasi. Quella giusta è quella accanto, a destra.',
+    5: 'Ecco. Visto che non era difficile?'
+  };
+  document.querySelectorAll('[name=voto]').forEach(i => i.addEventListener('click', e => {
+    if (i.value !== '5') e.preventDefault();
+    const c = $('consiglio'); c.textContent = consigli[i.value]; c.style.setProperty('--x', i.value * 20 - 10 + '%'); c.hidden = false;
+  }));
   $('modulo').addEventListener('submit', async e => {
     e.preventDefault();
     const r = { n: $('nome').value.trim(), s: +new FormData(e.target).get('voto') || +document.querySelector('[name=voto]:checked').value, t: $('testo').value.trim(), d: Date.now() };
