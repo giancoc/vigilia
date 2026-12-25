@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Cartella bingo musicale</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17131c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Tilt+Neon&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#17131c;--ink:#f3eef6;--soft:#b3a8bd;--line:#4a4154;--neon:#ff6f9f;--lato:min(100vw - 28px,100svh - 236px,600px)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100svh;background:var(--bg);color:var(--ink);font:18px/1.45 "Tilt Neon","Trebuchet MS",sans-serif;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+main{width:max(var(--lato),280px);margin:auto;padding:14px 0;min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:12px}
+#griglia{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+#griglia button{aspect-ratio:1;border:0;border-radius:2px;padding:0;cursor:pointer;background:radial-gradient(circle,var(--luce),var(--c) 72%)}
+.B{--c:#2b9fe0;--luce:#b9dcf2}.Y{--c:#dccd1c;--luce:#efe68e}.V{--c:#7d45a3;--luce:#b99ad0}.P{--c:#d63c8c;--luce:#f0b3cf}.G{--c:#46992b;--luce:#8fb524}
+#griglia svg{display:block;width:100%;height:100%;padding:12%;fill:none;stroke:#120d17;stroke-width:13;stroke-linecap:round;visibility:hidden}
+#griglia [aria-pressed=true] svg{visibility:visible}
+#griglia .vince{outline:4px solid #fff;outline-offset:-1px;z-index:1}
+.fascia{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.fascia button:last-child{justify-self:end}.fascia button:first-child{justify-self:start}
+.testo{font:inherit;color:var(--soft);background:none;border:0;padding:0 4px;min-height:44px;cursor:pointer}
+#insegna{margin:0;font-size:38px;line-height:1.2;font-weight:400;letter-spacing:3px;color:#5d5267}
+.bingo #insegna{color:#ffe3ec;text-shadow:0 0 5px var(--neon),0 0 16px var(--neon),0 0 34px #ff2f78}
+.lavagna{background:#f7f5f8;border-radius:4px 4px 16px 16px;display:flex;flex-direction:column}
+textarea{font:600 34px/1.05 Caveat,cursive;color:#1b1522;background:none;border:0;border-radius:4px;width:100%;height:78px;padding:10px 14px 0;resize:none;outline-offset:-3px}
+textarea::placeholder{color:#756a80}
+.lavagna div{display:flex;justify-content:space-between;padding:0 10px}
+.lavagna .testo{color:#51475c}
+:focus-visible{outline:3px solid var(--neon);outline-offset:2px}
+dialog{width:min(100vw - 28px,480px);max-height:88svh;background:#251e2d;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:22px}
+dialog::backdrop{background:#0a070dd9}
+h2{font-size:25px;font-weight:400;line-height:1.2;margin:0 0 10px}h3{font-size:19px;font-weight:400;color:var(--neon);margin:22px 0 6px}
+h2:focus{outline:none}
+dialog p{margin:0 0 10px}ol,ul{margin:0;padding-left:22px}li{margin:5px 0}
+dialog img{display:block;width:200px;height:200px;margin:12px auto;border-radius:6px;image-rendering:pixelated}
+.scelte{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
+.scelte button{font:inherit;min-height:46px;padding:8px 18px;border-radius:8px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}
+.scelte .si{background:var(--neon);border-color:var(--neon);color:#23060f}
+@media(prefers-reduced-motion:no-preference){
+#griglia [aria-pressed=true] path{stroke-dasharray:100;animation:segna .16s ease-out backwards}
+#griglia [aria-pressed=true] path+path{animation-delay:.14s}
+@keyframes segna{from{stroke-dashoffset:100;opacity:0}}
+.bingo #insegna{animation:accendi .9s steps(1)}
+@keyframes accendi{0%,14%,30%,46%{color:#5d5267;text-shadow:none}8%,22%,38%,54%{color:#ffe3ec;text-shadow:0 0 5px var(--neon),0 0 16px var(--neon)}}
+}
+</style>
+</head>
+<body>
+<main>
+  <div id="griglia" role="group" aria-label="Cartella"></div>
+  <div class="fascia">
+    <button class="testo" id="apri-regole">Regole</button>
+    <h1 id="insegna" role="status">BINGO</h1>
+    <button class="testo" id="apri-nuova">Nuova</button>
+  </div>
+  <div class="lavagna">
+    <textarea id="risposta" maxlength="70" placeholder="Scrivi la risposta" aria-label="La tua risposta" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done"></textarea>
+    <div><button class="testo" id="tastiera"></button><button class="testo" id="cancella">Cancella</button></div>
+  </div>
+</main>
+
+<dialog id="nuova" aria-labelledby="t-nuova">
+  <h2 id="t-nuova">Nuova cartella?</h2>
+  <p>Le X spariscono e i colori si rimescolano. Non si torna indietro.</p>
+  <form method="dialog" class="scelte"><button value="no">Continua a giocare</button><button value="si" class="si">Nuova cartella</button></form>
+</dialog>
+
+<dialog id="regole" aria-labelledby="t-regole">
+  <h2 id="t-regole" tabindex="-1" autofocus>Come si gioca</h2>
+  <ol>
+    <li>A turno si fa girare la palla da discoteca: la luce indica la categoria, uguale per tutti.</li>
+    <li>Il DJ pesca una carta di quella categoria, senza guardare il retro, e fa partire la canzone con l’app del gioco.</li>
+    <li>Si preme la palla: ci sono 25 secondi per scrivere la risposta nel riquadro bianco.</li>
+    <li>Si gira la carta. Chi ha indovinato tocca una casella del colore della categoria e ci mette una X.</li>
+    <li>Vince chi completa per primo una riga di cinque: orizzontale, verticale o diagonale.</li>
+  </ol>
+  <p style="margin-top:10px">Per togliere una X, toccala di nuovo.</p>
+  <h3>Lato A, principianti</h3>
+  <ul><li>Solista o gruppo (i duetti valgono come gruppo)</li><li>Prima del 2000: sì o no</li><li>Decennio</li><li>Anno, con 4 di scarto</li><li>Anno, con 2 di scarto</li></ul>
+  <p style="margin-top:10px">Se nelle due categorie con lo scarto indovini l’anno esatto, puoi far togliere una X a un avversario.</p>
+  <h3>Lato B, esperti</h3>
+  <ul><li>Titolo della canzone</li><li>Cantante o gruppo</li><li>Decennio</li><li>Anno, con 3 di scarto</li><li>Anno esatto</li></ul>
+  <p style="margin-top:10px">Il colore di ogni categoria è quello stampato sul tabellone.</p>
+  <h3>In caso di parità</h3>
+  <p>Continua solo chi ha pareggiato: vince il primo che passa in vantaggio.</p>
+  <h3>Fai entrare un altro giocatore</h3>
+  <p>Inquadrando questo codice riceve una cartella tutta sua.</p>
+  <img src="qr.png" alt="Codice QR per aprire una cartella" width="200" height="200">
+  <form method="dialog" class="scelte"><button class="si">Chiudi</button></form>
+</dialog>
+
+<script>
+const $ = id => document.getElementById(id), CHIAVE = 'cartella-bingo';
+const NOMI = {B: 'azzurro', Y: 'giallo', V: 'viola', P: 'rosa', G: 'verde'};
+const cinque = [0, 1, 2, 3, 4];
+const LINEE = [...cinque.map(r => cinque.map(c => r * 5 + c)), ...cinque.map(c => cinque.map(r => r * 5 + c)), cinque.map(i => i * 6), cinque.map(i => i * 4 + 4)];
+
+// Cinque caselle per colore; in nessuna linea lo stesso colore compare più di due volte, così le cartelle sono equilibrate.
+function mescola() {
+  for (;;) {
+    const c = [...'BYVPG'.repeat(5)];
+    for (let i = 24; i; i--) { const j = Math.floor(Math.random() * (i + 1)); [c[i], c[j]] = [c[j], c[i]]; }
+    if (LINEE.every(l => Object.keys(NOMI).every(k => l.filter(i => c[i] === k).length < 3))) return c.join('');
+  }
+}
+const cartella = () => ({colori: mescola(), x: [], risposta: '', numeri: false});
+
+let s;
+try { s = JSON.parse(localStorage.getItem(CHIAVE)); } catch {}
+s ||= cartella();
+const salva = () => { try { localStorage.setItem(CHIAVE, JSON.stringify(s)); } catch {} };
+
+const caselle = Array.from({length: 25}, (_, i) => {
+  const b = document.createElement('button');
+  b.innerHTML = '<svg viewBox="0 0 100 100" aria-hidden="true"><path pathLength="100" d="M14 12Q46 44 88 90"/><path pathLength="100" d="M86 10Q50 50 12 88"/></svg>';
+  b.onclick = () => { s.x = s.x.includes(i) ? s.x.filter(n => n !== i) : [...s.x, i]; mostra(); };
+  $('griglia').append(b);
+  return b;
+});
+
+function mostra() {
+  const vinte = new Set(LINEE.filter(l => l.every(i => s.x.includes(i))).flat());
+  caselle.forEach((b, i) => {
+    b.className = s.colori[i] + (vinte.has(i) ? ' vince' : '');
+    b.setAttribute('aria-pressed', s.x.includes(i));
+    b.setAttribute('aria-label', `Riga ${Math.floor(i / 5) + 1}, colonna ${i % 5 + 1}, ${NOMI[s.colori[i]]}`);
+  });
+  document.body.classList.toggle('bingo', vinte.size > 0);
+  $('insegna').textContent = vinte.size ? 'BINGO!' : 'BINGO';
+  $('risposta').inputMode = s.numeri ? 'numeric' : 'text';
+  $('tastiera').textContent = s.numeri ? 'Tastiera: numeri' : 'Tastiera: lettere';
+  salva();
+}
+
+const risposta = $('risposta');
+risposta.value = s.risposta;
+risposta.oninput = () => { s.risposta = risposta.value; salva(); };
+risposta.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); risposta.blur(); } };
+$('cancella').onclick = () => { risposta.value = s.risposta = ''; salva(); risposta.focus(); };
+$('tastiera').onclick = () => { s.numeri = !s.numeri; mostra(); risposta.blur(); risposta.focus(); };
+$('apri-regole').onclick = () => $('regole').showModal();
+$('apri-nuova').onclick = () => { $('nuova').returnValue = ''; $('nuova').showModal(); };
+$('nuova').onclose = () => { if ($('nuova').returnValue === 'si') { s = {...cartella(), numeri: s.numeri}; risposta.value = ''; mostra(); } };
+
+// Tiene acceso lo schermo durante la partita, dove il browser lo permette.
+const sveglia = () => { if (!document.hidden) navigator.wakeLock?.request('screen').catch(() => {}); };
+document.addEventListener('visibilitychange', sveglia);
+sveglia();
+mostra();
+</script>
+</body>
+</html>
