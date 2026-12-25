@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Pranzo di Natale</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Spectral:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#10271e;--deep:#0b1c15;--ink:#f4f1e8;--soft:#c3cfc4;--line:#3b5548;--berry:#e0483f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.5 Spectral,Georgia,serif;overflow-x:clip;text-align:center}
+h1,h2,h3,summary{font-family:"Bodoni Moda",Didot,"Bodoni MT",Georgia,serif;font-weight:400;text-wrap:balance}
+header{min-height:100svh;display:flex;flex-direction:column;background:linear-gradient(var(--deep),var(--bg))}
+header svg{display:block;width:100%;height:50svh;flex:none}
+.title{flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 24px 32px}
+h1{font-size:clamp(46px,13vw,76px);line-height:1.02;margin:0 0 18px}
+.title p{margin:0;color:var(--soft);font-size:20px}
+main{max-width:560px;margin:auto;padding:24px 24px 56px}
+figure{margin:18px 0 30px}
+figure img{display:block;width:100%;max-width:340px;height:auto;margin:auto;border-radius:4px}
+figcaption{font-style:italic;color:var(--soft);margin-top:12px}
+.casa{font-size:21px;margin:0 0 22px;text-wrap:balance}
+.intro{font-style:italic;margin:0 0 28px}
+button{font:18px Spectral,Georgia,serif;color:var(--ink);background:none;border:1px solid var(--soft);border-radius:99px;min-height:50px;padding:8px 26px;cursor:pointer}
+#recensioni .regola{margin:0 0 26px}
+form{text-align:left;display:grid;gap:8px;background:var(--deep);padding:22px 18px;border-radius:4px}
+form label,legend{color:var(--soft);font-size:18px;padding:0}
+form input:not([type=radio]),textarea{font:18px/1.4 Spectral,Georgia,serif;width:100%;color:#16291f;background:var(--ink);border:0;border-radius:4px;padding:12px;margin-bottom:10px}
+fieldset{border:0;margin:0 0 10px;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+legend{margin-bottom:8px}
+fieldset input{position:absolute;opacity:0}
+fieldset span{display:grid;place-items:center;min-height:48px;border:1px solid var(--line);border-radius:4px;color:var(--ink)}
+fieldset input:disabled+span{opacity:.38;text-decoration:line-through;cursor:not-allowed}
+fieldset input:checked+span{background:var(--berry);color:#1b0504;border-color:var(--berry)}
+fieldset input:focus-visible+span{outline:2px solid var(--ink);outline-offset:3px}
+form button{justify-self:center;margin-top:6px}form button:disabled{opacity:.55}
+#esito{margin:4px 0 0;text-align:center;font-size:17px;color:var(--soft)}
+blockquote{margin:0;padding:26px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+blockquote b{display:block;font-weight:400;color:var(--berry);font-size:22px;letter-spacing:3px}
+blockquote p{margin:8px 0;white-space:pre-line}blockquote cite{color:var(--soft)}
+.scelte a{color:var(--ink);text-decoration:none;font-size:18px;border:1px solid var(--soft);border-radius:99px;min-height:50px;padding:8px 26px;display:grid;place-items:center}
+#per-nadia{margin:22px auto 0;padding:14px 18px;background:var(--ink);color:#16291f;border-radius:4px;max-width:420px}
+.scelte{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+button[aria-pressed=true]{background:var(--ink);color:var(--deep)}
+section{padding-top:60px}
+h2{font-style:italic;font-size:22px;color:var(--soft);margin:0 0 10px}
+details{border-top:1px solid var(--line);padding:24px 0}
+section{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;font-size:29px;line-height:1.18}
+summary::-webkit-details-marker{display:none}
+summary span{display:block;font:italic 19px/1.45 Spectral,Georgia,serif;color:var(--soft);margin-top:10px}
+details p{margin:18px auto 0;padding:14px 18px;background:var(--ink);color:#16291f;border-radius:4px;max-width:420px}
+details .ultima{background:var(--berry);color:#1b0504;margin-top:10px}
+:focus-visible{outline:2px solid var(--berry);outline-offset:5px}
+footer{background:var(--deep);padding:52px 24px 64px}
+footer h2{font-size:34px;color:var(--ink);font-style:normal;margin-bottom:10px}
+footer p{max-width:440px;margin:0 auto;color:var(--soft)}
+@media(prefers-reduced-motion:no-preference){details[open] p{animation:in .35s ease-out}@keyframes in{from{opacity:0;transform:translateY(-6px)}}}
+</style>
+</head>
+<body>
+<header>
+  <svg id="ramo" viewBox="0 0 400 400" preserveAspectRatio="xMidYMin slice" role="img" aria-label="Ramo di abete con bacche rosse"></svg>
+  <div class="title">
+    <h1>Pranzo di Natale</h1>
+    <p>25 dicembre 2026</p>
+  </div>
+</header>
+<main>
+  <p class="casa">Un solo tavolo, sette coperti, lista d’attesa di una notte. Riccardo è assente giustificato. Nessuna stella, a parte quelle di Natale.</p>
+  <p class="intro">Toccate un piatto per sapere che cosa state per mangiare davvero, e che cosa avete già mangiato ieri.</p>
+  <div class="scelte">
+    <button id="nadia" type="button" aria-pressed="false">Menù di Nadia</button>
+    <a href="#recensioni">Lascia una recensione</a>
+  </div>
+  <p id="per-nadia" role="status" hidden>Oggi niente pesce: Nadia mangia quello che mangiano tutti. Il passito, invece, è solo suo.</p>
+
+  <section>
+    <h2>Gli antipasti</h2>
+    <details><summary>Corallina, taglio sartoriale<span>il salame delle feste, affettato con sentimento</span></summary><p>Salame corallina. Se il piatto arriva in tavola già mezzo vuoto, chiedete spiegazioni in cucina, ma con tatto.</p></details>
+    <details><summary>Pecorino e parmigiano, in scaglie<span>due caratteri forti, nessun compromesso</span></summary><p>Formaggio a pezzi. A scaglie è lo stesso, ma fa ristorante.</p></details>
+  </section>
+  <section>
+    <h2>Il primo</h2>
+    <details><summary>Cannelloni, scrigno di pasta dal cuore di carne<span>arrotolati uno per uno</span></summary><p>Cannelloni ripieni di carne. Sono stati contati: chi fa il tris sappia che qualcuno se n’è accorto.</p></details>
+  </section>
+  <section>
+    <h2>I secondi</h2>
+    <details><summary>Polpettone, cuore di speck e scamorza<span>rustico fuori, filante dentro</span></summary><p>Polpettone con speck e scamorza. È una polpetta che ha fatto carriera.</p></details>
+    <details><summary>Petto di pollo in crosta dorata, forse<span>la chef si riserva la decisione</span></summary><p>Petti di pollo panati al forno. Non è ancora sicuro che ci siano. Se li vedete in tavola, la chef ha detto sì. Se non li vedete, non insistete.</p></details>
+    <details><summary>Mozzarella di bufala, la replica<span>di nuovo in scena dopo il debutto di ieri</span></summary><p>È quella avanzata ieri. Era già perfetta, oggi ha anche un giorno di esperienza.</p></details>
+  </section>
+  <section>
+    <h2>I contorni</h2>
+    <details><summary>Zucca, seconda carezza del forno<span>la zucca, il fuoco, di nuovo l’attesa</span></summary><p>Avanzo. Ieri era zucca al forno, oggi è zucca al forno con un passato.</p></details>
+    <details><summary>Patate del contadino, riserva 24 dicembre<span>affinate una notte intera</span></summary><p>Le patate al forno di ieri. Nei ristoranti si chiama affinamento, a casa nostra si chiamano avanzi.</p></details>
+    <details><summary>Piselli, guanciale e funghi<span>l’orto incontra il bosco, il maiale fa da paciere</span></summary><p>Piselli con guanciale e funghi. È l’unico contorno di oggi che ieri non c’era, e se ne vanta.</p></details>
+  </section>
+  <section>
+    <h2>Da bere</h2>
+    <details><summary>Acqua, annata corrente<span>limpida, inodore, ancora di grande equilibrio</span></summary><p>Acqua. Dopo ieri sera, caldamente consigliata.</p></details>
+    <details><summary>Vino, secondo atto<span>selezione di Chiara, sommelier di famiglia</span></summary><p>Il vino avanzato da ieri. Doveva respirare: ha respirato tutta la notte.</p></details>
+    <details><summary>Leffe Bruin, scura d’abbazia belga<span>malto tostato, caramello, una punta di amaro, 6,5% vol</span></summary><p>La stessa di ieri, quella voluta da Stefano. È d’abbazia, quindi oggi vale come messa di Natale. Il parroco potrebbe non essere d’accordo.</p></details>
+  </section>
+  <section>
+    <h2>I dolci</h2>
+    <details><summary>Moretto, panna e Nutella<span>una nuvola bianca, nessun rimorso</span></summary><p>Moretto con panna e Nutella. La dieta riapre dopo la Befana, come già comunicato ieri.</p></details>
+    <details><summary>Pastarelline di visciole<span>ieri un’ipotesi, oggi una certezza</span></summary><p>Pastarelline con le visciole. Sul menù di ieri c’era scritto «Visciola, forse». Il forse è stato tolto.</p></details>
+    <details><summary>Panettone artigianale, pioggia di cioccolato<span>lievitazione paziente, taglio già avviato</span></summary><p>Il panettone di ieri. Se le gocce di cioccolato vi sembrano meno, qualcuno ha scavato.</p></details>
+    <details><summary>Pandoro, quel che ne resta<span>monumento di zucchero, visitabile solo in parte</span></summary><p>Avanzo anche lui. Sempre disponibile tiepido con la Nutella, che al secondo giorno non è più un capriccio: è una tradizione.</p></details>
+  </section>
+  <section>
+    <h2>Dopo pranzo</h2>
+    <details><summary>Caffè, lenta estrazione in moka<span>la chef tenta di ripetere il successo di ieri</span></summary><p>Caffè della moka. La critica ha lodato «soprattutto la prima moka». Sulla seconda la chef non accetta domande.</p></details>
+    <details><summary>Pellegrino 1880, ultimi sorsi<span>passito liquoroso di Pantelleria, annata 2024, disponibilità limitatissima, riservato a Nadia</span></summary><p>Ne è rimasto poco. Le indagini hanno portato a Sofia: quattro bicchieri, più un generoso assaggio offerto al tavolo. Nel senso del mobile. Quello che resta è di Nadia. Oggi Sofia può guardare la bottiglia, ma da lontano e con le mani in vista.</p></details>
+    <details><summary>Rum Diplomático<span>Venezuela, sorsi lenti, livello rassicurante</span></summary><p>Avanzato da ieri, e tanto. Evidentemente si è parlato poco di politica: oggi c’è tutto il pomeriggio per rimediare.</p></details>
+    <details><summary>Jefferson, amaro importante<span>agrumi ed erbe di Calabria, seconda notte in ghiacciaia</span></summary><p>Avanzato anche lui, sempre in congelatore. Dopo la cena di ieri era un piacere, dopo il pranzo di oggi è un presidio sanitario.</p></details>
+    <details><summary>Grappe, barricate e non<span>vasta selezione, rimasta vasta</span></summary><p>Ci sono ancora tutte. È la prova che ieri sera qualcuno si è saputo contenere. Per chi non ci è riuscito, vedere alla voce passito.</p></details>
+  </section>
+  <section>
+    <h2>Il ristorante</h2>
+    <figure><img src="chef.jpg" width="660" height="824" alt="La chef sorride con un cerchietto da renna"><figcaption>La chef, al secondo giorno di servizio</figcaption></figure>
+    <details><summary>Location esclusiva, a grande richiesta<span>atmosfera intima, cucina a vista</span></summary><p>È sempre casa nostra, interno 10. Se vi sembra di esserne appena usciti, è perché ne siete appena usciti.</p></details>
+    <details><summary>Ampio parcheggio interno<span>recintato, non custodito, ancora senza parcheggiatore</span></summary><p>Stesso parcheggio di ieri, stesso parcheggiatore: voi. La tariffa resta di 2 euro, da consegnare alla chef. Al momento non risulta alcun incasso.</p></details>
+    <details><summary>La brigata di cucina<span>in servizio da ieri, senza cambio turno</span></summary><p>Una chef e diversi assaggiatori. Gli assaggiatori si dichiarano pronti anche per domani, la chef no.</p></details>
+    <details><summary>Guardaroba custodito<span>servizio riservato agli ospiti</span></summary><p>I cappotti vanno sul letto. Gli ospiti no, nemmeno dopo i cannelloni.</p></details>
+    <details><summary>Dress code, elegante con elastico<span>la direzione comprende</span></summary><p>Come ieri, ma un buco di cintura più in là. Le pantofole restano ammesse.</p></details>
+  </section>
+  <section id="recensioni">
+    <h2>Recensioni</h2>
+    <p class="regola">Anche oggi si accettano solo da cinque stelle. Le altre si discutono direttamente con la chef, che però ha dormito poco.</p>
+    <form id="modulo">
+      <label for="nome">Il vostro nome</label>
+      <input id="nome" maxlength="30" required autocomplete="off">
+      <fieldset>
+        <legend>Il voto</legend>
+        <label><input type="radio" name="voto" value="1" aria-label="1 stella" disabled><span>1 ★</span></label>
+        <label><input type="radio" name="voto" value="2" aria-label="2 stelle" disabled><span>2 ★</span></label>
+        <label><input type="radio" name="voto" value="3" aria-label="3 stelle" disabled><span>3 ★</span></label>
+        <label><input type="radio" name="voto" value="4" aria-label="4 stelle" disabled><span>4 ★</span></label>
+        <label><input type="radio" name="voto" value="5" aria-label="5 stelle" checked><span>5 ★</span></label>
+      </fieldset>
+      <label for="testo">La recensione</label>
+      <textarea id="testo" maxlength="400" rows="4" required></textarea>
+      <button id="invia" type="submit">Pubblica la recensione</button>
+      <p id="esito" role="status">La leggerà chiunque apra il menù, chef compresa.</p>
+    </form>
+    <div id="elenco"></div>
+  </section>
+</main>
+<footer>
+  <h2>Buon Natale</h2>
+  <p>Il servizio è incluso. Per sparecchiare vale la regola di ieri: siete invitati tutti (senza accatastare).</p>
+</footer>
+<script src="bacheca.js"></script>
+<script>
+{
+  // Menù di Nadia: oggi mostra solo un messaggio
+  const nad = document.getElementById('nadia');
+  nad.addEventListener('click', () => {
+    const on = nad.getAttribute('aria-pressed') !== 'true';
+    nad.setAttribute('aria-pressed', on);
+    nad.textContent = on ? 'Tutto chiaro' : 'Menù di Nadia';
+    document.getElementById('per-nadia').hidden = !on;
+  });
+
+  // Ramo di abete: aghi lungo curve quadratiche, dal piano lontano al vicino
+  let seed = 7;
+  const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const at = (a, b, c, t) => (1 - t) ** 2 * a + 2 * (1 - t) * t * b + t * t * c;
+  const branch = ([x0, y0, x1, y1, x2, y2], len, cols, w) => {
+    const steps = Math.round(Math.hypot(x2 - x0, y2 - y0) / 2.6), out = cols.map(() => '');
+    for (let i = 2; i <= steps; i++) {
+      const t = i / steps, x = at(x0, x1, x2, t), y = at(y0, y1, y2, t);
+      const dir = Math.atan2(at(y0, y1, y2, Math.min(1, t + .02)) - at(y0, y1, y2, t - .02), at(x0, x1, x2, Math.min(1, t + .02)) - at(x0, x1, x2, t - .02));
+      for (const s of [-1, 1]) {
+        const a = dir + s * (.62 + rnd() * .3) * (1.1 - t * .45), l = len * (1 - t * .5) * (.8 + rnd() * .35);
+        const k = s < 0 ? cols.length - 1 - (rnd() < .3) : (rnd() < .3 ? 1 : 0);
+        out[k] += `M${x.toFixed(1)} ${y.toFixed(1)}l${(Math.cos(a) * l).toFixed(1)} ${(Math.sin(a) * l).toFixed(1)}`;
+      }
+    }
+    return out.map((d, i) => `<path d="${d}" stroke="${cols[i]}" stroke-width="${w}"/>`).join('') +
+      `<path d="M${x0} ${y0}Q${x1} ${y1} ${x2} ${y2}" stroke="#6b4a35" stroke-width="${w * 1.5}"/>`;
+  };
+  const far = ['#1a3d2f', '#1f4837', '#25523f'], near = ['#2c6349', '#3d7d5e', '#5f9f7c'];
+  const berry = (x, y, r) => `<circle cx="${x + 2}" cy="${y + 4}" r="${r}" fill="#0b1c15" opacity=".5"/><circle cx="${x}" cy="${y}" r="${r}" fill="#c9352d"/><path d="M${x - r * .55} ${y - r * .1}A${r * .6} ${r * .6} 0 0 1 ${x} ${y - r * .6}" stroke="#ffb3a8" stroke-width="1.8"/>`;
+  document.getElementById('ramo').innerHTML = `<g fill="none" stroke-linecap="round">` +
+    [[-60, -20, 60, 120, 40, 250], [460, -30, 340, 130, 372, 290], [150, -60, 190, 60, 160, 210], [300, -60, 260, 60, 290, 190]].map(b => branch(b, 40, far, 2.2)).join('') +
+    [[200, -50, 120, 60, 70, 190], [210, -50, 300, 50, 335, 165], [200, -60, 215, 130, 205, 325]].map(b => branch(b, 42, near, 2.4)).join('') +
+    [[186, 62, 13], [214, 76, 15], [192, 96, 12]].map(b => berry(...b)).join('') + `</g>`;
+}
+</script>
+<script>
+{
+  const $ = id => document.getElementById(id), viste = new Map();
+  const mostra = (id, r) => {
+    if (!r || typeof r.t !== 'string' || typeof r.n !== 'string' || !r.t.trim()) return;
+    viste.set(id, { n: r.n.slice(0, 30), t: r.t.slice(0, 400), s: 5, d: +r.d || 0 });
+    $('elenco').replaceChildren(...[...viste.values()].sort((a, b) => b.d - a.d).slice(0, 80).map(v => {
+      const q = document.createElement('blockquote'), b = document.createElement('b'), p = document.createElement('p'), c = document.createElement('cite');
+      b.textContent = '★'.repeat(v.s); b.setAttribute('aria-label', v.s + ' stelle'); p.textContent = v.t; c.textContent = v.n;
+      q.append(b, p, c); return q;
+    }));
+  };
+  fetch('recensioni.json').then(r => r.json()).then(o => Object.entries(o).forEach(([id, r]) => mostra(id, r))).catch(() => {});
+  const b = bacheca('natale2026-a8238a84233f629d6e', mostra);
+  document.querySelectorAll('fieldset label').forEach(l => l.addEventListener('click', () => { if (l.firstChild.disabled) $('esito').textContent = 'Voto esaurito già da ieri. Restano solo le cinque stelle.'; }));
+  $('modulo').addEventListener('submit', async e => {
+    e.preventDefault();
+    const r = { n: $('nome').value.trim(), s: +new FormData(e.target).get('voto') || +document.querySelector('[name=voto]:checked').value, t: $('testo').value.trim(), d: Date.now() };
+    if (!r.n || !r.t) return void ($('esito').textContent = 'Servono il nome e due parole.');
+    $('invia').disabled = true; $('esito').textContent = 'Consegna in cucina…';
+    try { await b.invia(r); $('testo').value = ''; $('esito').textContent = 'Pubblicata! La chef ringrazia.'; }
+    catch { $('esito').textContent = 'Non è partita. Il testo è ancora qui: riprovate tra qualche secondo.'; }
+    $('invia').disabled = false;
+  });
+}
+</script>
+</body>
+</html>
