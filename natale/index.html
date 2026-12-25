@@ -41,7 +41,7 @@ blockquote{margin:0;padding:26px 0;border-bottom:1px solid var(--line);overflow-
 blockquote b{display:block;font-weight:400;color:var(--berry);font-size:22px;letter-spacing:3px}
 blockquote p{margin:8px 0;white-space:pre-line}blockquote cite{color:var(--soft)}
 .scelte a{color:var(--ink);text-decoration:none;font-size:18px;border:1px solid var(--soft);border-radius:99px;min-height:50px;padding:8px 26px;display:grid;place-items:center}
-#per-nadia{margin:22px auto 0;padding:14px 18px;background:var(--ink);color:#16291f;border-radius:4px;max-width:420px}
+#per-nadia,#per-chiara{margin:22px auto 0;padding:14px 18px;background:var(--ink);color:#16291f;border-radius:4px;max-width:420px}
 .scelte{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 button[aria-pressed=true]{background:var(--ink);color:var(--deep)}
 section{padding-top:60px}
@@ -73,30 +73,35 @@ footer p{max-width:440px;margin:0 auto;color:var(--soft)}
   <p class="intro">Toccate un piatto per sapere che cosa state per mangiare davvero, e che cosa avete già mangiato ieri.</p>
   <div class="scelte">
     <button id="nadia" type="button" aria-pressed="false">Menù di Nadia</button>
+    <button id="chiara" type="button" aria-pressed="false">Menù di Chiara</button>
     <a href="#recensioni">Lascia una recensione</a>
   </div>
   <p id="per-nadia" role="status" hidden>Oggi niente pesce: Nadia mangia quello che mangiano tutti. Il passito, invece, è solo suo.</p>
+  <p id="per-chiara" role="status" hidden>Menù vegetariano attivo: nessun animale è stato disturbato, tranne il canarino, a cui è stato chiesto un parere sul seitan.</p>
 
   <section>
     <h2>Gli antipasti</h2>
-    <details><summary>Corallina, taglio sartoriale<span>il salame delle feste, affettato con sentimento</span></summary><p>Salame corallina. Se il piatto arriva in tavola già mezzo vuoto, chiedete spiegazioni in cucina, ma con tatto.</p></details>
+    <details data-per="tutti"><summary>Corallina, taglio sartoriale<span>il salame delle feste, affettato con sentimento</span></summary><p>Salame corallina. Se il piatto arriva in tavola già mezzo vuoto, chiedete spiegazioni in cucina, ma con tatto.</p></details>
     <details><summary>Pecorino e parmigiano, in scaglie<span>due caratteri forti, nessun compromesso</span></summary><p>Formaggio a pezzi. A scaglie è lo stesso, ma fa ristorante.</p></details>
   </section>
   <section>
     <h2>Il primo</h2>
-    <details><summary>Cannelloni, scrigno di pasta dal cuore di carne<span>arrotolati uno per uno</span></summary><p>Cannelloni ripieni di carne. Sono stati contati: chi fa il tris sappia che qualcuno se n’è accorto.</p></details>
+    <details data-per="tutti"><summary>Cannelloni, scrigno di pasta dal cuore di carne<span>arrotolati uno per uno</span></summary><p>Cannelloni ripieni di carne. Sono stati contati: chi fa il tris sappia che qualcuno se n’è accorto.</p></details>
+    <details data-per="chiara" hidden><summary>Pennette al forno, sugo e mozzarella<span>il primo di Chiara, ripassate finché non fanno la crosta</span></summary><p>Pennette al sugo con la mozzarella, ripassate in forno. È il piatto vegetariano che gli altri proveranno ad assaggiare «solo per curiosità».</p></details>
   </section>
   <section>
     <h2>I secondi</h2>
-    <details><summary>Polpettone, cuore di speck e scamorza<span>rustico fuori, filante dentro</span></summary><p>Polpettone con speck e scamorza. È una polpetta che ha fatto carriera.</p></details>
-    <details><summary>Petto di pollo in crosta dorata, forse<span>la chef si riserva la decisione</span></summary><p>Petti di pollo panati al forno. Non è ancora sicuro che ci siano. Se li vedete in tavola, la chef ha detto sì. Se non li vedete, non insistete.</p></details>
+    <details data-per="tutti"><summary>Polpettone, cuore di speck e scamorza<span>rustico fuori, filante dentro</span></summary><p>Polpettone con speck e scamorza. È una polpetta che ha fatto carriera.</p></details>
+    <details data-per="chiara" hidden><summary>Seitan in padella, aromi e spezie<span>il secondo di Chiara, che ne risponde personalmente</span></summary><p>Seitan. Si pronuncia come il diavolo, ma il diavolo avrebbe messo più sale. È glutine di frumento: in pratica una pagnotta che si è montata la testa e vuole fare la bistecca. Gli aromi e le spezie sono lì per dargli coraggio. Al tavolo c’è chi lo chiama becchime, ma il canarino, interpellato, ha chiesto il polpettone. Tranquilla Chiara: oggi nessuno ti ruberà il secondo dal piatto.</p></details>
+    <details data-per="tutti"><summary>Petto di pollo in crosta dorata, forse<span>la chef si riserva la decisione</span></summary><p>Petti di pollo panati al forno. Non è ancora sicuro che ci siano. Se li vedete in tavola, la chef ha detto sì. Se non li vedete, non insistete.</p></details>
     <details><summary>Mozzarella di bufala, la replica<span>di nuovo in scena dopo il debutto di ieri</span></summary><p>È quella avanzata ieri. Era già perfetta, oggi ha anche un giorno di esperienza.</p></details>
   </section>
   <section>
     <h2>I contorni</h2>
     <details><summary>Zucca, seconda carezza del forno<span>la zucca, il fuoco, di nuovo l’attesa</span></summary><p>Avanzo. Ieri era zucca al forno, oggi è zucca al forno con un passato.</p></details>
     <details><summary>Patate del contadino, riserva 24 dicembre<span>affinate una notte intera</span></summary><p>Le patate al forno di ieri. Nei ristoranti si chiama affinamento, a casa nostra si chiamano avanzi.</p></details>
-    <details><summary>Piselli, guanciale e funghi<span>l’orto incontra il bosco, il maiale fa da paciere</span></summary><p>Piselli con guanciale e funghi. È l’unico contorno di oggi che ieri non c’era, e se ne vanta.</p></details>
+    <details data-per="tutti"><summary>Piselli, guanciale e funghi<span>l’orto incontra il bosco, il maiale fa da paciere</span></summary><p>Piselli con guanciale e funghi. È l’unico contorno di oggi che ieri non c’era, e se ne vanta.</p></details>
+    <details data-per="chiara" hidden><summary>Piselli e funghi, in versione pacifica<span>l’orto incontra il bosco, il maiale resta fuori</span></summary><p>Piselli e funghi senza guanciale. Il guanciale l’ha presa male, ma si consolerà con gli altri sei.</p></details>
   </section>
   <section>
     <h2>Da bere</h2>
@@ -157,14 +162,20 @@ footer p{max-width:440px;margin:0 auto;color:var(--soft)}
 <script src="bacheca.js"></script>
 <script>
 {
-  // Menù di Nadia: oggi mostra solo un messaggio
-  const nad = document.getElementById('nadia');
-  nad.addEventListener('click', () => {
-    const on = nad.getAttribute('aria-pressed') !== 'true';
-    nad.setAttribute('aria-pressed', on);
-    nad.textContent = on ? 'Tutto chiaro' : 'Menù di Nadia';
-    document.getElementById('per-nadia').hidden = !on;
-  });
+  // Menù personali: Nadia oggi ha solo un messaggio, Chiara anche i piatti vegetariani. Uno alla volta.
+  const nomi = { nadia: 'Menù di Nadia', chiara: 'Menù di Chiara' };
+  let attivo = '';
+  const scegli = chi => {
+    attivo = attivo === chi ? '' : chi;
+    for (const k in nomi) {
+      const p = document.getElementById(k), on = k === attivo;
+      p.setAttribute('aria-pressed', on);
+      p.textContent = on ? 'Torna al menù di tutti' : nomi[k];
+      document.getElementById('per-' + k).hidden = !on;
+    }
+    document.querySelectorAll('details[data-per]').forEach(d => { d.hidden = (d.dataset.per === 'chiara') !== (attivo === 'chiara'); });
+  };
+  for (const k in nomi) document.getElementById(k).addEventListener('click', () => scegli(k));
 
   // Ramo di abete: aghi lungo curve quadratiche, dal piano lontano al vicino
   let seed = 7;
